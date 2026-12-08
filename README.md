@@ -35,4 +35,4 @@ npm run build    # output in dist/
 - Pages source must be **GitHub Actions**.
 - `src/styles/tokens.css` is a copy of the portfolio's `shared-tokens.css`; keep them in sync when the palette changes.
 - GoatCounter (`aashishc.goatcounter.com`) counts page views, cookie-free.
-- Comments are off until the ids from giscus.app are filled in `src/components/Giscus.astro`.
+- Comments use Giscus (GitHub Discussions, "Announcements" category); enable per post with `comments: true`.
