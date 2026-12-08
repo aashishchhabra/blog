@@ -1,0 +1,21 @@
+---
+// Optional comments (GitHub Discussions). Leave GISCUS as null to render nothing.
+// Fill in the ids from https://giscus.app once the Giscus app is installed on this repo.
+const GISCUS: { repoId: string; categoryId: string } | null = null;
+---
+{GISCUS && (
+  <script
+    is:inline
+    src="https://giscus.app/client.js"
+    data-repo="aashishchhabra/blog"
+    data-repo-id={GISCUS.repoId}
+    data-category="Announcements"
+    data-category-id={GISCUS.categoryId}
+    data-mapping="pathname"
+    data-reactions-enabled="1"
+    data-theme="preferred_color_scheme"
+    data-lang="en"
+    crossorigin="anonymous"
+    async
+  ></script>
+)}

@@ -1,0 +1,65 @@
+/* Blog-specific styles; palette, fonts and resets come from tokens.css (same file as the portfolio). */
+.wrap{ max-width:760px; margin:0 auto; padding:0 24px; }
+main{ min-height:calc(100vh - 57px - 110px); }
+.nav{
+  position:sticky; top:0; z-index:50; display:flex; align-items:center; justify-content:space-between;
+  padding:14px 24px; background:var(--nav-bg); backdrop-filter:blur(10px); border-bottom:1px solid var(--border);
+}
+.nav__logo{ color:var(--cyan); font-size:15px; font-weight:500; }
+.nav__right{ display:flex; align-items:center; gap:18px; }
+.nav__link{ font-size:12.5px; color:var(--muted); transition:color .2s ease; }
+.nav__link:hover{ color:var(--cyan); }
+.theme-toggle{ background:none; border:1px solid var(--border); border-radius:6px; padding:6px 9px; color:var(--muted); font-size:14px; line-height:1; cursor:pointer; }
+.theme-toggle:hover{ border-color:var(--cyan); color:var(--cyan); }
+
+.hero{ padding-top:88px; padding-bottom:24px; }
+.eyebrow{ font-size:12px; letter-spacing:1.5px; text-transform:uppercase; color:var(--cyan); margin-bottom:14px; }
+h1{ font-size:36px; line-height:1.15; font-weight:700; margin-bottom:16px; }
+@media (min-width:768px){ h1{ font-size:48px; } }
+.lead{ font-size:18px; color:var(--muted); max-width:620px; }
+
+.soon{ margin:40px 0 80px; padding:24px 26px; background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--amber); border-radius:6px; }
+.soon__tag{ color:var(--amber); font-size:12px; letter-spacing:1.5px; text-transform:uppercase; margin-bottom:8px; }
+.soon a, .prose a{ color:var(--cyan); }
+.soon a:hover, .prose a:hover{ text-decoration:underline; }
+
+.posts{ list-style:none; margin:32px 0 80px; padding:0; }
+.posts li{ border-top:1px solid var(--border); }
+.posts li:last-child{ border-bottom:1px solid var(--border); }
+.posts a{ display:block; padding:22px 0; }
+.posts__date{ display:block; font-size:12px; color:var(--muted); margin-bottom:4px; }
+.posts__title{ display:block; font-family:'Space Grotesk',sans-serif; font-size:22px; font-weight:600; margin-bottom:4px; transition:color .2s ease; }
+.posts a:hover .posts__title{ color:var(--cyan); }
+.posts__desc{ display:block; color:var(--muted); font-size:15px; }
+
+.post{ padding-top:56px; padding-bottom:80px; }
+.back{ font-size:12.5px; color:var(--muted); display:inline-block; margin-bottom:28px; }
+.back:hover{ color:var(--cyan); }
+.meta{ font-size:12.5px; color:var(--muted); margin-bottom:36px; }
+.prose{ font-size:17px; line-height:1.8; }
+.prose h2{ font-size:26px; line-height:1.25; margin:2.2em 0 .6em; }
+.prose h3{ font-size:20px; line-height:1.3; margin:1.8em 0 .5em; }
+.prose p, .prose ul, .prose ol, .prose blockquote, .prose table{ margin:0 0 1.2em; }
+.prose ul, .prose ol{ padding-left:1.4em; }
+.prose li{ margin-bottom:.35em; }
+.prose blockquote{ padding:2px 18px; border-left:3px solid var(--cyan); color:var(--muted); }
+.prose code{ font-family:'JetBrains Mono',monospace; font-size:.88em; background:var(--surface); border:1px solid var(--border); border-radius:4px; padding:1px 6px; }
+.prose img{ max-width:100%; height:auto; border-radius:6px; }
+.prose table{ border-collapse:collapse; display:block; overflow-x:auto; font-size:15px; }
+.prose th, .prose td{ border:1px solid var(--border); padding:8px 12px; text-align:left; }
+
+.codebar{ display:flex; justify-content:space-between; align-items:center; margin-top:1.2em; padding:6px 14px; font-size:11.5px; color:var(--muted); background:var(--surface); border:1px solid var(--border); border-bottom:none; border-radius:6px 6px 0 0; }
+.codebar button{ background:none; border:1px solid var(--border); color:var(--muted); font:inherit; padding:2px 10px; border-radius:4px; cursor:pointer; }
+.codebar button:hover{ color:var(--cyan); border-color:var(--cyan); }
+.prose pre{ margin:0 0 1.4em; padding:16px 18px; overflow-x:auto; font-size:14px; line-height:1.6; border:1px solid var(--border); border-radius:0 0 6px 6px; }
+.prose pre code{ background:none; border:none; padding:0; font-size:inherit; }
+/* Shiki emits both themes as CSS variables; pick one by colour scheme. */
+.astro-code, .astro-code span{ color:var(--shiki-dark) !important; }
+.astro-code{ background:#0E1A2E !important; }
+:root[data-theme="light"] .astro-code, :root[data-theme="light"] .astro-code span{ color:var(--shiki-light) !important; }
+:root[data-theme="light"] .astro-code{ background:#fff !important; }
+
+.comments{ margin-top:64px; }
+.footer{ text-align:center; padding:28px 24px 36px; font-size:12px; color:var(--muted); border-top:1px solid var(--border); }
+.footer a:hover{ color:var(--cyan); }
+.footer__small{ margin-top:6px; font-size:11px; }

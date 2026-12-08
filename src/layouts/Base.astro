@@ -1,0 +1,59 @@
+---
+import '../styles/tokens.css';
+import '../styles/global.css';
+interface Props { title: string; description?: string; }
+const { title, description = 'Engineering notes on platform engineering, data infrastructure and automation.' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const fullTitle = title === 'Engineering Notes' ? title + ' — Aashish Chhabra' : title + ' · Aashish Chhabra';
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png" />
+  <link rel="alternate" type="application/rss+xml" title="Engineering Notes" href="/rss.xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content="https://blog.aashishc.dev/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script is:inline>
+    try { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t);
+      else if (matchMedia('(prefers-color-scheme: light)').matches) document.documentElement.setAttribute('data-theme', 'light'); } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="nav">
+    <a class="nav__logo mono" href="/">blog.aashishc.dev</a>
+    <nav class="nav__right">
+      <a class="nav__link mono" href="https://aashishc.dev">Portfolio ↗</a>
+      <a class="nav__link mono" href="/rss.xml">RSS</a>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark theme">◐</button>
+    </nav>
+  </header>
+  <main><slot /></main>
+  <footer class="footer mono">
+    <div>© 2026 Aashish Chhabra · <a href="https://aashishc.dev">aashishc.dev</a></div>
+    <div class="footer__small">This site counts visits anonymously, with no cookies.</div>
+  </footer>
+  <script is:inline>
+    document.getElementById('themeToggle').addEventListener('click', function () {
+      var cur = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+      var next = cur === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+    });
+  </script>
+  <script data-goatcounter="https://aashishc.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
